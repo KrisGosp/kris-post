@@ -1,0 +1,132 @@
+:root {
+  --bg: #faf9f5;
+  --panel: #f0eee6;
+  --line: #e8e6dc;
+  --text: #141413;
+  --muted: #5e5d59;
+  --accent: #c2470a;
+
+  /* Anthropic's own fonts are proprietary. They are used only if installed on the
+     visitor's machine; everyone else gets the free substitute listed after them. */
+  --sans: "Anthropic Sans", "Hanken Grotesk", system-ui, sans-serif; /* headings and interface */
+  --serif: "Anthropic Serif", "Source Serif 4", Georgia, serif;      /* running text */
+  --mono: "Anthropic Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 48px;
+}
+h1, h2 { font-weight: 600; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid #2c84db; outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+/* 240px side column + 64px gap + 760px article, so every right edge lines up. */
+.site-header, main, .site-footer {
+  width: min(100% - 40px, 1064px);
+  margin-inline: auto;
+}
+
+/* ---------- Header and footer ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wordmark { font-weight: 600; font-size: 18px; text-decoration: none; }
+.site-header nav { display: flex; gap: 24px; font-size: 15px; }
+.site-header nav a { text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 96px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Shared by list and post ---------- */
+.meta { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 14px; }
+.category::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Post list ---------- */
+.home { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; padding-top: 64px; }
+.intro h1 { font-size: 32px; line-height: 1.2; }
+.intro p { margin-top: 12px; color: var(--muted); }
+.entry { display: block; padding-bottom: 32px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.entry h2 { margin: 12px 0; font-size: clamp(28px, 3.5vw, 40px); line-height: 1.2; }
+.entry:hover h2 { text-decoration: underline var(--accent); text-decoration-thickness: 2px; }
+.excerpt { color: var(--muted); font: 19px/1.6 var(--serif); text-wrap: pretty; }
+
+/* ---------- Post ---------- */
+/* Header and body share the same columns so their left edges line up. */
+.post-header, .post-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 64px;
+}
+.post-header { padding: 64px 0 40px; }
+.post-header > * { grid-column: 2; }
+.post-header .back { grid-column: 1; grid-row: 1; justify-self: start; }
+.post-header .meta { grid-row: 1; }
+.post-header h1 { margin-top: 16px; font-size: clamp(36px, 5vw, 52px); line-height: 1.15; }
+.dek { margin-top: 16px; color: var(--muted); font: italic 21px/1.5 var(--serif); text-wrap: balance; }
+.back { display: inline-block; color: var(--muted); font-size: 14px; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+
+.toc { position: sticky; top: 32px; align-self: start; font-size: 14px; }
+.toc p { color: var(--muted); margin-bottom: 12px; }
+.toc ol { list-style: none; }
+.toc li + li { margin-top: 8px; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+.prose { font: 21px/1.65 var(--serif); }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { font: 600 1.4em/1.25 var(--sans); margin-top: 2em; scroll-margin-top: 24px; }
+.prose ol, .prose ul { padding-left: 1.3em; }
+.prose li + li { margin-top: .5em; }
+.prose blockquote { border-left: 4px solid var(--accent); padding-left: 20px; font-style: italic; }
+.prose pre {
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 16px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 14px/1.6 var(--mono);
+}
+.prose code { font-family: var(--mono); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .home, .post-header, .post-body { display: block; }
+  .home { padding-top: 40px; }
+  .posts { margin-top: 48px; }
+  .post-header { padding-top: 32px; }
+  .post-header .meta { margin-top: 24px; }
+  .toc { display: none; }
+  .prose { font-size: 18px; }
+}
