@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 100" width="682" height="100">
+  <title>Kris Post</title>
+  <g fill="#141413">
+    <!-- K -->
+    <path d="M0 0H15V46L56 0H76L37 44L78 100H59L26.5 55L15 68V100H0Z"/>
+    <!-- R -->
+    <path transform="translate(96)" d="M0 0H38A29 29 0 0 1 46 56.9L70 100H52.5L30 58H15V100H0ZM15 15V43H38A14 14 0 0 0 38 15Z"/>
+    <!-- I -->
+    <path d="M188 0H203V100H188Z"/>
+    <!-- P -->
+    <path transform="translate(341)" d="M0 0H37A30 30 0 0 1 37 60H15V100H0ZM15 15V45H37A15 15 0 0 0 37 15Z"/>
+    <!-- T -->
+    <path transform="translate(616)" d="M0 0H66V15H40.5V100H25.5V15H0Z"/>
+  </g>
+  <!-- S, twice -->
+  <g fill="none" stroke="#141413" stroke-width="15">
+    <path id="s" transform="translate(223)" d="M55 19C50 11 42 7.5 32 7.5C18 7.5 9 15 9 27C9 39 19 44 32 48C46 52 55 58 55 72C55 85 45 92.5 31 92.5C19 92.5 11 88 6 79"/>
+    <use href="#s" x="315"/>
+  </g>
+  <!-- O: the dot -->
+  <circle cx="471" cy="50" r="49" fill="#c2470a"/>
+</svg>
